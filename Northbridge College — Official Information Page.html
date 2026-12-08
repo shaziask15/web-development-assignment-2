@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Official information portal for Northbridge College — programs, campus life, and academic records.">
+    <title>Northbridge College — Official Information Page</title>
+    <style>
+      :root {
+        --navy: #1b365d;
+        --navy-dark: #112440;
+        --crimson: #8f2d26;
+        --gold: #c99a2e;
+        --bg: #f6f7f9;
+        --surface: #ffffff;
+        --text: #1f2933;
+        --muted: #52606d;
+        --border: #d9e2ec;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.65;
+        color: var(--text);
+        background-color: var(--bg);
+      }
+
+      .site-header {
+        background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+        color: #ffffff;
+        border-bottom: 4px solid var(--gold);
+        padding: 1.75rem 1.5rem 1.25rem;
+      }
+
+      .header-inner {
+        max-width: 1040px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 2rem;
+        letter-spacing: 0.4px;
+      }
+
+      .tagline {
+        margin: 0.25rem 0 0;
+        color: #d9e2ec;
+        font-size: 0.95rem;
+      }
+
+      nav ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      nav a {
+        display: inline-block;
+        padding: 0.5rem 0.95rem;
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border-radius: 6px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      nav a:hover,
+      nav a:focus-visible {
+        background-color: var(--gold);
+        color: var(--navy-dark);
+        outline: none;
+      }
+
+      main {
+        max-width: 1040px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+        display: grid;
+        gap: 2rem;
+      }
+
+      section {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 1.75rem;
+        box-shadow: 0 4px 12px rgba(17, 36, 64, 0.05);
+      }
+
+      h2 {
+        margin-top: 0;
+        color: var(--navy);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.55rem;
+        border-bottom: 2px solid var(--border);
+        padding-bottom: 0.5rem;
+      }
+
+      h3 {
+        color: var(--crimson);
+        font-size: 1.15rem;
+        margin-top: 1.25rem;
+        margin-bottom: 0.5rem;
+      }
+
+      mark {
+        background-color: #fff3bf;
+        color: #4a3700;
+        padding: 0.1rem 0.35rem;
+        border-radius: 4px;
+      }
+
+      aside.notice {
+        margin-top: 1.25rem;
+        padding: 1rem 1.25rem;
+        background-color: #f0f4f8;
+        border-left: 4px solid var(--navy);
+        border-radius: 0 6px 6px 0;
+      }
+
+      aside.notice p {
+        margin: 0;
+      }
+
+      .course-list {
+        margin: 1rem 0 0;
+        padding-left: 1.25rem;
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      .course-list li {
+        padding: 0.65rem 0.9rem;
+        background-color: #f9fbfd;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1rem;
+      }
+
+      figure {
+        margin: 0;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        background-color: #fbfcfe;
+      }
+
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      figcaption {
+        padding: 0.85rem 1rem;
+        font-size: 0.92rem;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+      }
+
+      .table-wrapper {
+        overflow-x: auto;
+        margin-top: 1rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+      }
+
+      caption {
+        text-align: left;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 0.65rem;
+      }
+
+      th,
+      td {
+        padding: 0.75rem 0.9rem;
+        border: 1px solid var(--border);
+        text-align: left;
+      }
+
+      thead th {
+        background-color: var(--navy);
+        color: #ffffff;
+        font-weight: 600;
+      }
+
+      tbody tr:nth-child(even) {
+        background-color: #f7f9fc;
+      }
+
+      tbody tr:hover {
+        background-color: #edf2f8;
+      }
+
+      tfoot td {
+        background-color: #f0f4f8;
+        font-weight: 600;
+        color: var(--navy-dark);
+      }
+
+      .media-frame {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+        margin-top: 1rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background-color: #edf2f8;
+      }
+
+      .media-frame--map {
+        padding-bottom: 50%;
+        min-height: 320px;
+      }
+
+      .media-frame iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      footer {
+        background-color: var(--navy-dark);
+        color: #d9e2ec;
+        text-align: center;
+        padding: 1.5rem;
+        margin-top: 2.5rem;
+      }
+
+      footer p {
+        margin: 0.25rem 0;
+      }
+
+      footer a {
+        color: #f6d57a;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <h1>Northbridge College</h1>
+          <p class="tagline">
+            Established <time datetime="1968">1968</time> &mdash;
+            <em>Sapientia et Innovatio</em>
+          </p>
+        </div>
+
+        <nav aria-label="Primary Navigation">
+          <ul>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#campus">Campus</a></li>
+            <li><a href="#students">Student Records</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="introduction" aria-labelledby="intro-heading">
+        <h2 id="intro-heading">Welcome to Northbridge College</h2>
+        <article>
+          <p>
+            <strong>Northbridge College</strong> is an independent, accredited liberal arts and
+            technology institution located in the heart of Oakwood Valley. Since
+            <time datetime="1968">1968</time>, we have prepared curious minds for leadership in
+            science, engineering, media, and public policy through small seminar classes and
+            hands-on research.
+          </p>
+
+          <h3>Our Academic Philosophy</h3>
+          <p>
+            Guided by our founding motto, <q>Knowledge serves humanity best when paired with
+            integrity,</q> our faculty combine foundational theory with real-world studio and
+            laboratory experience. In its recent annual review,
+            <cite>The National Higher Education Chronicle</cite> recognized Northbridge as a
+            <em>Top Regional Innovator</em> for undergraduate mentorship.
+          </p>
+        </article>
+
+        <aside class="notice" aria-label="Admissions Announcement">
+          <p>
+            <strong>Admissions Notice:</strong> Applications for the Fall Semester close on
+            <mark><time datetime="2026-09-01">September 1, 2026</time></mark>. Prospective
+            students are encouraged to book a guided campus tour early.
+          </p>
+        </aside>
+      </section>
+
+      <section id="courses" aria-labelledby="courses-heading">
+        <h2 id="courses-heading">Undergraduate Courses Offered</h2>
+        <p>
+          Northbridge College offers interdisciplinary degree programs designed to build both
+          technical fluency and critical reasoning:
+        </p>
+
+        <ul class="course-list">
+          <li>
+            <strong><abbr title="Bachelor of Science">B.Sc.</abbr> in Computer Science &amp; Artificial Intelligence</strong>
+            &mdash; Covers algorithms, software engineering, and ethical machine learning systems.
+          </li>
+          <li>
+            <strong><abbr title="Bachelor of Arts">B.A.</abbr> in Digital Media &amp; Communication</strong>
+            &mdash; Blends interactive web design, journalism, and visual storytelling.
+          </li>
+          <li>
+            <strong><abbr title="Bachelor of Engineering">B.Eng.</abbr> in Sustainable Civil Engineering</strong>
+            &mdash; Focuses on resilient infrastructure, green materials, and urban water systems.
+          </li>
+          <li>
+            <strong><abbr title="Bachelor of Business Administration">B.B.A.</abbr> in Global Business &amp; Entrepreneurship</strong>
+            &mdash; Prepares future founders in strategic finance, operations, and international trade.
+          </li>
+          <li>
+            <strong><abbr title="Bachelor of Science">B.Sc.</abbr> in Applied Data Science &amp; Statistics</strong>
+            &mdash; Trains students in statistical modeling, data visualization, and computational analytics.
+          </li>
+          <li>
+            <strong><abbr title="Bachelor of Arts">B.A.</abbr> in Environmental Policy &amp; Economics</strong>
+            &mdash; Examines climate governance, resource economics, and sustainable public policy.
+          </li>
+        </ul>
+      </section>
+
+      <section id="campus" aria-labelledby="campus-heading">
+        <h2 id="campus-heading">Campus Life &amp; Facilities</h2>
+        <p>
+          Explore two landmarks at the center of daily academic life on the Northbridge campus:
+        </p>
+
+        <div class="gallery-grid">
+          <figure>
+            <img
+              src="images/campus-quad.svg"
+              alt="Northbridge Hall with its red-brick facade, clock tower, white columns, and green lawn"
+              width="800"
+              height="450"
+            >
+            <figcaption>
+              <strong>Northbridge Hall &amp; Main Quad:</strong> Our historic administrative and
+              humanities building, welcoming students along the central stone walkway.
+            </figcaption>
+          </figure>
+
+          <figure>
+            <img
+              src="images/college-library.svg"
+              alt="Interior of the Northbridge Innovation Library with tall arched windows, wooden bookshelves, and study tables"
+              width="800"
+              height="450"
+            >
+            <figcaption>
+              <strong>The Innovation Library:</strong> Open <em>24 hours</em> during examination
+              weeks, featuring sunlit reading tables and over 120,000 academic volumes.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="students" aria-labelledby="students-heading">
+        <h2 id="students-heading">Student Academic Records</h2>
+        <p>
+          Below is a sample registrar summary of five enrolled undergraduate students for the
+          current academic term:
+        </p>
+
+        <div class="table-wrapper">
+          <table>
+            <caption>Fall Term Academic Standing &mdash; Sample Student Registry</caption>
+            <thead>
+              <tr>
+                <th scope="col">Student ID</th>
+                <th scope="col">Full Name</th>
+                <th scope="col">Enrolled Course</th>
+                <th scope="col">Year</th>
+                <th scope="col"><abbr title="Grade Point Average">GPA</abbr></th>
+                <th scope="col">Academic Standing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>NB-2026-101</td>
+                <td>Aarav Kulkarni</td>
+                <td>Computer Science &amp; AI</td>
+                <td>3rd Year</td>
+                <td>3.92</td>
+                <td><strong>Dean&rsquo;s List</strong></td>
+              </tr>
+              <tr>
+                <td>NB-2026-102</td>
+                <td>Maya Lin</td>
+                <td>Digital Media &amp; Communication</td>
+                <td>2nd Year</td>
+                <td>3.78</td>
+                <td>Honors</td>
+              </tr>
+              <tr>
+                <td>NB-2026-103</td>
+                <td>Daniel Okafor</td>
+                <td>Sustainable Civil Engineering</td>
+                <td>4th Year</td>
+                <td>3.65</td>
+                <td>Good Standing</td>
+              </tr>
+              <tr>
+                <td>NB-2026-104</td>
+                <td>Sofia Alvarez</td>
+                <td>Applied Data Science &amp; Statistics</td>
+                <td>1st Year</td>
+                <td>3.88</td>
+                <td><strong>Dean&rsquo;s List</strong></td>
+              </tr>
+              <tr>
+                <td>NB-2026-105</td>
+                <td>Ethan Brooks</td>
+                <td>Global Business &amp; Entrepreneurship</td>
+                <td>3rd Year</td>
+                <td>3.54</td>
+                <td>Good Standing</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4">Total Records Displayed: 5 Students</td>
+                <td colspan="2">Cohort Mean GPA: 3.75</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section id="video" aria-labelledby="video-heading">
+        <h2 id="video-heading">Discover Our College</h2>
+        <p>
+          Take a virtual walk across historic quads, classrooms, and student gathering spaces to
+          experience daily academic life at <strong>Northbridge College</strong>:
+        </p>
+
+        <div class="media-frame">
+          <iframe
+            src="https://www.youtube.com/embed/k6-VxRCxH5s"
+            title="Discover Northbridge College — Campus Introduction Video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            loading="lazy"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
+      <section id="location" aria-labelledby="location-heading">
+        <h2 id="location-heading">Our Location</h2>
+        <p>
+          Visit our main campus at <strong>450 Scholar Way, Oakwood Valley</strong>. Use the
+          interactive map below to explore campus surroundings and plan your route:
+        </p>
+
+        <div class="media-frame media-frame--map">
+          <iframe
+            src="https://maps.google.com/maps?q=42.3709,-72.5170&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+            title="Google Map showing the location of Northbridge College"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        <strong>Northbridge College</strong> &bull; 450 Scholar Way, Oakwood Valley
+      </p>
+      <p>
+        <small>
+          &copy; <time datetime="2026">2026</time> Northbridge College. All rights reserved.
+          Contact <a href="mailto:admissions@northbridge.example">admissions@northbridge.example</a>
+        </small>
+      </p>
+    </footer>
+  </body>
+</html>
